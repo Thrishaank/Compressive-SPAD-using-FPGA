@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<preferences>
+ <debug showDebugMenu="0" />
+ <systemtable filter="All Interfaces">
+  <columns>
+   <connections preferredWidth="47" />
+   <irq preferredWidth="34" />
+  </columns>
+ </systemtable>
+ <library
+   expandedCategories="Project,Library,Library/Interface Protocols/Serial,Library/Interface Protocols" />
+ <window width="1100" height="800" x="2953" y="39" />
+ <generation path="" />
+</preferences>

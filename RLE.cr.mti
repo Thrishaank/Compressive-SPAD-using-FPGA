@@ -1,0 +1,22 @@
+{D:/RLE Based compression/rtl/coding_matrix_rom.sv} {1 {vlog -work work -sv -stats=none {D:/RLE Based compression/rtl/coding_matrix_rom.sv}
+Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
+-- Compiling module coding_matrix_rom
+
+Top level modules:
+	coding_matrix_rom
+
+} {} {}} {D:/RLE Based compression/rtl/compressed_serializer.sv} {1 {vlog -work work -sv -stats=none {D:/RLE Based compression/rtl/compressed_serializer.sv}
+Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
+-- Compiling module compressed_serializer
+
+Top level modules:
+	compressed_serializer
+
+} {} {}} {D:/RLE Based compression/rtl/uart_tx.sv} {1 {vlog -work work -sv -stats=none {D:/RLE Based compression/rtl/uart_tx.sv}
+Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
+-- Compiling module uart_tx
+
+Top level modules:
+	uart_tx
+
+} {} {}}

@@ -1,0 +1,156 @@
+# ================================================================
+# DE0-NANO — Full QSF for SPAD Compression Project
+# Cyclone IV EP4CE22F17C6
+# ================================================================
+
+set_global_assignment -name FAMILY "Cyclone IV E"
+set_global_assignment -name DEVICE EP4CE22F17C6
+set_global_assignment -name TOP_LEVEL_ENTITY top
+set_global_assignment -name ORIGINAL_QUARTUS_VERSION 22.1std
+set_global_assignment -name PROJECT_CREATION_TIME_DATE "2025-02-12 15:00:00"
+
+# ================================================================
+# CLOCK (50 MHz)
+# ================================================================
+set_location_assignment PIN_R8 -to CLOCK_50
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to CLOCK_50
+
+# ================================================================
+# KEYS
+# ================================================================
+set_location_assignment PIN_J15 -to KEY[0]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to KEY[0]
+
+set_location_assignment PIN_H13 -to KEY[1]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to KEY[1]
+
+set_location_assignment PIN_F13 -to KEY[2]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to KEY[2]
+
+set_location_assignment PIN_F12 -to KEY[3]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to KEY[3]
+
+# ================================================================
+# SWITCHES (SW0–SW7)
+# ================================================================
+set_location_assignment PIN_M1 -to SW[0]
+set_location_assignment PIN_T8 -to SW[1]
+set_location_assignment PIN_B9 -to SW[2]
+set_location_assignment PIN_M15 -to SW[3]
+set_location_assignment PIN_M16 -to SW[4]
+set_location_assignment PIN_P15 -to SW[5]
+set_location_assignment PIN_P16 -to SW[6]
+set_location_assignment PIN_M14 -to SW[7]
+
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to SW[*]
+
+# ================================================================
+# LEDS (LEDR0–LEDR7)
+# ================================================================
+set_location_assignment PIN_A15 -to LEDR[0]
+set_location_assignment PIN_A14 -to LEDR[1]
+set_location_assignment PIN_A13 -to LEDR[2]
+set_location_assignment PIN_B13 -to LEDR[3]
+set_location_assignment PIN_A12 -to LEDR[4]
+set_location_assignment PIN_B12 -to LEDR[5]
+set_location_assignment PIN_A11 -to LEDR[6]
+set_location_assignment PIN_D1  -to LEDR[7]
+
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to LEDR[*]
+
+# ================================================================
+# UART TX OUTPUT (TO PC OR ESP32)
+# ================================================================
+# JP1 Pin 11 → GPIO PIN_J14 (DE0-Nano header JP1)
+set_location_assignment PIN_J14 -to UART_TX
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to UART_TX
+
+# ================================================================
+# SDRAM (IS42S16160B) — VERIFIED TERASIC PINOUT
+# ================================================================
+
+# Address lines
+set_location_assignment PIN_U15 -to DRAM_ADDR[0]
+set_location_assignment PIN_V16 -to DRAM_ADDR[1]
+set_location_assignment PIN_U14 -to DRAM_ADDR[2]
+set_location_assignment PIN_V14 -to DRAM_ADDR[3]
+set_location_assignment PIN_W15 -to DRAM_ADDR[4]
+set_location_assignment PIN_V15 -to DRAM_ADDR[5]
+set_location_assignment PIN_U13 -to DRAM_ADDR[6]
+set_location_assignment PIN_V13 -to DRAM_ADDR[7]
+set_location_assignment PIN_W13 -to DRAM_ADDR[8]
+set_location_assignment PIN_U12 -to DRAM_ADDR[9]
+set_location_assignment PIN_V12 -to DRAM_ADDR[10]
+set_location_assignment PIN_W12 -to DRAM_ADDR[11]
+set_location_assignment PIN_U11 -to DRAM_ADDR[12]
+
+# Bank lines
+set_location_assignment PIN_W11 -to DRAM_BA[0]
+set_location_assignment PIN_V11 -to DRAM_BA[1]
+
+# Control signals
+set_location_assignment PIN_T13 -to DRAM_RAS_N
+set_location_assignment PIN_R13 -to DRAM_CAS_N
+set_location_assignment PIN_T12 -to DRAM_WE_N
+set_location_assignment PIN_R12 -to DRAM_CS_N
+set_location_assignment PIN_T11 -to DRAM_CKE
+set_location_assignment PIN_R11 -to DRAM_CLK
+
+# Data Mask
+set_location_assignment PIN_P16 -to DRAM_LDQM
+set_location_assignment PIN_P15 -to DRAM_UDQM
+
+# Data bus
+set_location_assignment PIN_R16 -to DRAM_DQ[0]
+set_location_assignment PIN_T15 -to DRAM_DQ[1]
+set_location_assignment PIN_R15 -to DRAM_DQ[2]
+set_location_assignment PIN_T14 -to DRAM_DQ[3]
+set_location_assignment PIN_R14 -to DRAM_DQ[4]
+set_location_assignment PIN_T16 -to DRAM_DQ[5]
+set_location_assignment PIN_P14 -to DRAM_DQ[6]
+set_location_assignment PIN_P13 -to DRAM_DQ[7]
+set_location_assignment PIN_N16 -to DRAM_DQ[8]
+set_location_assignment PIN_M16 -to DRAM_DQ[9]
+set_location_assignment PIN_N15 -to DRAM_DQ[10]
+set_location_assignment PIN_M15 -to DRAM_DQ[11]
+set_location_assignment PIN_N14 -to DRAM_DQ[12]
+set_location_assignment PIN_M14 -to DRAM_DQ[13]
+set_location_assignment PIN_N13 -to DRAM_DQ[14]
+set_location_assignment PIN_M13 -to DRAM_DQ[15]
+
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to DRAM_ADDR[*]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to DRAM_BA[*]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to DRAM_DQ[*]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to DRAM_RAS_N
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to DRAM_CAS_N
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to DRAM_WE_N
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to DRAM_CS_N
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to DRAM_CKE
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to DRAM_LDQM
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to DRAM_UDQM
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to DRAM_CLK
+
+# ================================================================
+# GPIO HEADERS JP1 + JP2 (optional, left unused)
+# ================================================================
+# Example:
+# set_location_assignment PIN_J1 -to GPIO_0[0]
+
+# ================================================================
+# RTL FILE LIST
+# ================================================================
+set_global_assignment -name SYSTEMVERILOG_FILE ../rtl/top.sv
+set_global_assignment -name SYSTEMVERILOG_FILE ../rtl/sdram_controller.sv
+set_global_assignment -name SYSTEMVERILOG_FILE ../rtl/compression_core.sv
+set_global_assignment -name SYSTEMVERILOG_FILE ../rtl/coding_matrix_rom.sv
+set_global_assignment -name SYSTEMVERILOG_FILE ../rtl/compressed_serializer.sv
+set_global_assignment -name SYSTEMVERILOG_FILE ../rtl/uart_tx.sv
+
+# ================================================================
+# SDC TIMING CONSTRAINTS
+# ================================================================
+set_global_assignment -name SDC_FILE top.sdc
+
+# ================================================================
+# END OF FILE
+# ================================================================

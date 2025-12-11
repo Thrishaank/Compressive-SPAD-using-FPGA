@@ -1,0 +1,54 @@
+# -------------------------------------------------------------------------- #
+# Quartus Prime
+# Version 25.1std.0 Build 1129 Lite Edition
+# Project: RLE
+# Target: DE0-Nano (Cyclone IV EP4CE22F17C6)
+# -------------------------------------------------------------------------- #
+
+set_global_assignment -name FAMILY "Cyclone IV E"
+set_global_assignment -name DEVICE EP4CE22F17C6
+set_global_assignment -name TOP_LEVEL_ENTITY top
+set_global_assignment -name ORIGINAL_QUARTUS_VERSION 25.1STD.0
+set_global_assignment -name LAST_QUARTUS_VERSION "25.1std.0 Lite Edition"
+set_global_assignment -name PROJECT_OUTPUT_DIRECTORY output_files
+
+# Temperature / Power defaults
+set_global_assignment -name MIN_CORE_JUNCTION_TEMP 0
+set_global_assignment -name MAX_CORE_JUNCTION_TEMP 85
+set_global_assignment -name NOMINAL_CORE_SUPPLY_VOLTAGE 1.2V
+set_global_assignment -name POWER_PRESET_COOLING_SOLUTION "23 MM HEAT SINK WITH 200 LFPM AIRFLOW"
+set_global_assignment -name POWER_BOARD_THERMAL_MODEL "NONE (CONSERVATIVE)"
+
+# Partition settings
+set_global_assignment -name PARTITION_NETLIST_TYPE SOURCE -section_id Top
+set_global_assignment -name PARTITION_FITTER_PRESERVATION_LEVEL PLACEMENT_AND_ROUTING -section_id Top
+set_global_assignment -name PARTITION_COLOR 16764057 -section_id Top
+set_instance_assignment -name PARTITION_HIERARCHY root_partition -to | -section_id Top
+
+# =====================================================================
+# RTL files included in the design
+# =====================================================================
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/top.sv
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/uart_tx.sv
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/sdram_controller.sv
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/compression_core.sv
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/compressed_serializer.sv
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/coding_matrix_rom.sv
+
+# NOTE:
+# Removed →  set_global_assignment -name QIP_FILE rtl/unsaved/synthesis/unsaved.qip
+# Because JTAG UART system is NO LONGER USED.
+
+# =====================================================================
+# FTDI UART TX Pin Assignment (DE0-Nano onboard USB-UART)
+# =====================================================================
+set_location_assignment PIN_J3 -to UART_TX
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to UART_TX
+
+# =====================================================================
+# SDRAM pin assignments (leave as already defined in your project)
+# NOTE: If you have a complete DE0-Nano SDRAM .qsf from before, keep it.
+# =====================================================================
+
+# Your SDRAM pins should already be present in your project.
+# If not, I can generate them for you.

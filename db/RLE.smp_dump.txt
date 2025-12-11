@@ -1,0 +1,35 @@
+
+State Machine - |top|prev_state
+Name prev_state.SYS_SEND prev_state.SYS_BUFFER prev_state.SYS_COMPRESS prev_state.SYS_IDLE prev_state.SYS_WAIT 
+prev_state.SYS_IDLE 0 0 0 0 0 
+prev_state.SYS_COMPRESS 0 0 1 1 0 
+prev_state.SYS_BUFFER 0 1 0 1 0 
+prev_state.SYS_SEND 1 0 0 1 0 
+prev_state.SYS_WAIT 0 0 0 1 1 
+
+State Machine - |top|sys_state
+Name sys_state.SYS_SEND sys_state.SYS_BUFFER sys_state.SYS_COMPRESS sys_state.SYS_IDLE sys_state.SYS_WAIT 
+sys_state.SYS_IDLE 0 0 0 0 0 
+sys_state.SYS_COMPRESS 0 0 1 1 0 
+sys_state.SYS_BUFFER 0 1 0 1 0 
+sys_state.SYS_SEND 1 0 0 1 0 
+sys_state.SYS_WAIT 0 0 0 1 1 
+
+State Machine - |top|uart_tx:UART|state
+Name state.STOP_BIT state.DATA_BITS state.START_BIT state.IDLE 
+state.IDLE 0 0 0 0 
+state.START_BIT 0 0 1 1 
+state.DATA_BITS 0 1 0 1 
+state.STOP_BIT 1 0 0 1 
+
+State Machine - |top|sdram_controller:SDRAM|state
+Name state.WAIT_READ state.READ state.ACTIVATE state.IDLE state.INIT_MRS state.INIT_AUTOREF2 state.INIT_AUTOREF1 state.INIT_PRECHARGE state.REFRESH 
+state.INIT_PRECHARGE 0 0 0 0 0 0 0 0 0 
+state.INIT_AUTOREF1 0 0 0 0 0 0 1 1 0 
+state.INIT_AUTOREF2 0 0 0 0 0 1 0 1 0 
+state.INIT_MRS 0 0 0 0 1 0 0 1 0 
+state.IDLE 0 0 0 1 0 0 0 1 0 
+state.ACTIVATE 0 0 1 0 0 0 0 1 0 
+state.READ 0 1 0 0 0 0 0 1 0 
+state.WAIT_READ 1 0 0 0 0 0 0 1 0 
+state.REFRESH 0 0 0 0 0 0 0 1 1 

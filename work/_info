@@ -1,0 +1,394 @@
+m255
+K4
+z2
+13
+!s112 1.1
+!i10d 8192
+!i10e 25
+!i10f 100
+cModel Technology
+Z0 dD:/RLE Based compression
+vbit_packer
+Z1 DXx6 sv_std 3 std 0 22 AD7iAPLo6nTIKk<N0eo=D3
+Z2 !s110 1765482290
+!i10b 1
+!s100 2f8RG2df0G7B^`_>nb4R00
+ImWSM4Fm:m_QWdB31TblFI1
+Z3 VDg1SIo80bB@j0V0VzS_@n1
+!s105 bit_packer_sv_unit
+S1
+R0
+w1764038279
+8rtl/bit_packer.sv
+Frtl/bit_packer.sv
+L0 6
+Z4 OV;L;10.5b;63
+r1
+!s85 0
+31
+Z5 !s108 1765482289.000000
+Z6 !s107 rtl/uart_tx.sv|rtl/uart_streamer.sv|rtl/top.sv|rtl/tb_compression_core_new.sv|rtl/tb_compression_core.sv|rtl/serializer.sv|rtl/sdram_controller.sv|rtl/rle_compressor.sv|rtl/pixel_streamer.sv|rtl/pixel_reader.sv|rtl/jtag_uart_writer.sv|rtl/image_rom.sv|rtl/compression_core.sv|rtl/compressed_serializer.sv|rtl/coding_matrix_rom.sv|rtl/bit_packer.sv|test/tb_top.sv|
+Z7 !s90 -sv|test/tb_top.sv|rtl/bit_packer.sv|rtl/coding_matrix_rom.sv|rtl/compressed_serializer.sv|rtl/compression_core.sv|rtl/image_rom.sv|rtl/jtag_uart_writer.sv|rtl/pixel_reader.sv|rtl/pixel_streamer.sv|rtl/rle_compressor.sv|rtl/sdram_controller.sv|rtl/serializer.sv|rtl/tb_compression_core.sv|rtl/tb_compression_core_new.sv|rtl/top.sv|rtl/uart_streamer.sv|rtl/uart_tx.sv|
+!i113 1
+o-sv
+Z8 tCvgOpt 0
+vcoding_matrix_rom
+R1
+R2
+!i10b 1
+!s100 _[AL;k6go]dkYXj]ON7b31
+InI5QeF`UL30B0Qj6GDQ]i1
+R3
+!s105 coding_matrix_rom_sv_unit
+S1
+R0
+w1764485142
+8rtl/coding_matrix_rom.sv
+Frtl/coding_matrix_rom.sv
+L0 26
+R4
+r1
+!s85 0
+31
+R5
+R6
+R7
+!i113 1
+o-sv
+R8
+vcompressed_serializer
+R1
+R2
+!i10b 1
+!s100 NY3fYlXfI^NMhRTK<j@GX1
+IW[n2HGW<UC11BoSmX`EA<2
+R3
+!s105 compressed_serializer_sv_unit
+S1
+R0
+w1764653155
+8rtl/compressed_serializer.sv
+Frtl/compressed_serializer.sv
+L0 25
+R4
+r1
+!s85 0
+31
+R5
+R6
+R7
+!i113 1
+o-sv
+R8
+vcompression_core
+R1
+R2
+!i10b 1
+!s100 50>@LfG;]eH<S2f6_YJn22
+ITVR=KABfcN4K1bSOjWBlU2
+R3
+!s105 compression_core_sv_unit
+S1
+R0
+w1764662439
+8rtl/compression_core.sv
+Frtl/compression_core.sv
+L0 15
+R4
+r1
+!s85 0
+31
+R5
+R6
+R7
+!i113 1
+o-sv
+R8
+vimage_rom
+R1
+R2
+!i10b 1
+!s100 cia[5OJnHFFU0`jZzKc=_3
+I;MRcS9QD5OOBWZWY;GHUd0
+R3
+!s105 image_rom_sv_unit
+S1
+R0
+w1764028517
+8rtl/image_rom.sv
+Frtl/image_rom.sv
+L0 1
+R4
+r1
+!s85 0
+31
+R5
+R6
+R7
+!i113 1
+o-sv
+R8
+vjtag_uart_writer
+R1
+R2
+!i10b 1
+!s100 kZ@7liQWcWjTiJ@9J^D:d2
+I8`lC[R>ZWT2S:K?JSHBXM2
+R3
+!s105 jtag_uart_writer_sv_unit
+S1
+R0
+w1765175793
+8rtl/jtag_uart_writer.sv
+Frtl/jtag_uart_writer.sv
+L0 1
+R4
+r1
+!s85 0
+31
+R5
+R6
+R7
+!i113 1
+o-sv
+R8
+vpixel_streamer
+R1
+R2
+!i10b 1
+!s100 2ZOU:fIKhJYN<jak7k6iY0
+IBlb4Z7ILESnKnS6gf`RXV2
+R3
+!s105 pixel_streamer_sv_unit
+S1
+R0
+w1764034012
+8rtl/pixel_streamer.sv
+Frtl/pixel_streamer.sv
+L0 30
+R4
+r1
+!s85 0
+31
+R5
+R6
+R7
+!i113 1
+o-sv
+R8
+vrle_compressor
+R1
+R2
+!i10b 1
+!s100 ^lkoBL775W5T4OgT3Q^@G0
+IQodck3jFbNoH_JX9ojjfA3
+R3
+!s105 rle_compressor_sv_unit
+S1
+R0
+w1764034066
+8rtl/rle_compressor.sv
+Frtl/rle_compressor.sv
+L0 24
+R4
+r1
+!s85 0
+31
+R5
+R6
+R7
+!i113 1
+o-sv
+R8
+vsdram_controller
+R1
+R2
+!i10b 1
+!s100 S5A5KXf]Uj_iVTJLC^JcV0
+I8PG:[3`?eQFRVi<mQOR[j3
+R3
+!s105 sdram_controller_sv_unit
+S1
+R0
+w1764663196
+8rtl/sdram_controller.sv
+Frtl/sdram_controller.sv
+L0 14
+R4
+r1
+!s85 0
+31
+R5
+R6
+R7
+!i113 1
+o-sv
+R8
+vserializer
+R1
+R2
+!i10b 1
+!s100 O4_I@zcabUI=m>`25LHKn0
+I]bdhCNN=H8]B10k;N[^jW0
+R3
+!s105 serializer_sv_unit
+S1
+R0
+w1764034119
+8rtl/serializer.sv
+Frtl/serializer.sv
+L0 22
+R4
+r1
+!s85 0
+31
+R5
+R6
+R7
+!i113 1
+o-sv
+R8
+vtb_compression_core
+R1
+R2
+!i10b 1
+!s100 M0;WPN<z3ZB8;GUOb0M;80
+I0QQi:FYLK0:GWoQ6AN=4W1
+R3
+!s105 tb_compression_core_sv_unit
+S1
+R0
+w1764529557
+8rtl/tb_compression_core.sv
+Frtl/tb_compression_core.sv
+L0 18
+R4
+r1
+!s85 0
+31
+R5
+R6
+R7
+!i113 1
+o-sv
+R8
+vtb_compression_core_new
+R1
+R2
+!i10b 1
+!s100 jm3e3G=?m>EA]JaQ[jI;T2
+IF6[V29i7XZnFbSjDL0oFh3
+R3
+!s105 tb_compression_core_new_sv_unit
+S1
+R0
+w1764530182
+8rtl/tb_compression_core_new.sv
+Frtl/tb_compression_core_new.sv
+L0 3
+R4
+r1
+!s85 0
+31
+R5
+R6
+R7
+!i113 1
+o-sv
+R8
+vtb_top
+R1
+R2
+!i10b 1
+!s100 a@C@eUN_@8M88UklX3ng:3
+I:Vhzg6Q79K88?<RX9Y6V`3
+R3
+!s105 tb_top_sv_unit
+S1
+R0
+w1765482282
+8test/tb_top.sv
+Ftest/tb_top.sv
+L0 3
+R4
+r1
+!s85 0
+31
+R5
+R6
+R7
+!i113 1
+o-sv
+R8
+vtop
+R1
+R2
+!i10b 1
+!s100 8>_SUC_]bg=@WINY1Jc_Z1
+IZ=VC@7c4zNG5:6TaLiKi>3
+R3
+!s105 top_sv_unit
+S1
+R0
+w1765183593
+8rtl/top.sv
+Frtl/top.sv
+L0 16
+R4
+r1
+!s85 0
+31
+R5
+R6
+R7
+!i113 1
+o-sv
+R8
+vuart_streamer
+R1
+R2
+!i10b 1
+!s100 TgF^m[G^maRYE7^0J`PXY1
+I0okl5nH2T:IM7>VNCC<U;2
+R3
+!s105 uart_streamer_sv_unit
+S1
+R0
+w1764038296
+8rtl/uart_streamer.sv
+Frtl/uart_streamer.sv
+L0 6
+R4
+r1
+!s85 0
+31
+R5
+R6
+R7
+!i113 1
+o-sv
+R8
+vuart_tx
+R1
+R2
+!i10b 1
+!s100 bmSDG;:^Pbgb]DBk7L7LI0
+I3VH3]YVm0SRZU@Q?N;SQ>3
+R3
+!s105 uart_tx_sv_unit
+S1
+R0
+w1764653460
+8rtl/uart_tx.sv
+Frtl/uart_tx.sv
+L0 8
+R4
+r1
+!s85 0
+31
+R5
+R6
+R7
+!i113 1
+o-sv
+R8

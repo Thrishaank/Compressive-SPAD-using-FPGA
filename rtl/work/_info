@@ -1,0 +1,217 @@
+m255
+K4
+z2
+13
+!s112 1.1
+!i10d 8192
+!i10e 25
+!i10f 100
+cModel Technology
+Z0 dD:/RLE Based compression/rtl
+vcoding_matrix_rom
+Z1 DXx6 sv_std 3 std 0 22 AD7iAPLo6nTIKk<N0eo=D3
+Z2 !s110 1764530332
+!i10b 1
+!s100 _[AL;k6go]dkYXj]ON7b31
+IITab35:IEf]33^kf?ci[51
+Z3 VDg1SIo80bB@j0V0VzS_@n1
+!s105 coding_matrix_rom_sv_unit
+S1
+R0
+w1764485142
+8coding_matrix_rom.sv
+Fcoding_matrix_rom.sv
+L0 26
+Z4 OV;L;10.5b;63
+r1
+!s85 0
+31
+Z5 !s108 1764530332.000000
+Z6 !s107 ..\test\tb_top.sv|sdram_controller.sv|top.sv|uart_tx.sv|coding_matrix_rom.sv|compression_core.sv|compressed_serializer.sv|
+Z7 !s90 compressed_serializer.sv|compression_core.sv|coding_matrix_rom.sv|uart_tx.sv|top.sv|sdram_controller.sv|..\test\tb_top.sv|
+!i113 1
+Z8 tCvgOpt 0
+vcompressed_serializer
+R1
+R2
+!i10b 1
+!s100 dCC98InIm[UhJTHM@_b_F0
+IEY6_@>=Pf;7o<@1i7LdCe3
+R3
+!s105 compressed_serializer_sv_unit
+S1
+R0
+w1764200915
+8compressed_serializer.sv
+Fcompressed_serializer.sv
+L0 25
+R4
+r1
+!s85 0
+31
+R5
+R6
+R7
+!i113 1
+R8
+vcompression_core
+R1
+R2
+!i10b 1
+!s100 m`A0MoXQ8OA_ihilii12U3
+I:ZUn845hPTe2ScY=DiY`g2
+R3
+!s105 compression_core_sv_unit
+S1
+R0
+w1764529757
+8compression_core.sv
+Fcompression_core.sv
+L0 15
+R4
+r1
+!s85 0
+31
+R5
+R6
+R7
+!i113 1
+R8
+vsdram_controller
+R1
+R2
+!i10b 1
+!s100 VNWfZ8HiG1i`zI[T:0Ha12
+I66We>X:RL>leUm;Kj1Sbm0
+R3
+!s105 sdram_controller_sv_unit
+S1
+R0
+w1764485376
+8sdram_controller.sv
+Fsdram_controller.sv
+L0 14
+R4
+r1
+!s85 0
+31
+R5
+R6
+R7
+!i113 1
+R8
+vtb_compression_core
+R1
+!s110 1764529569
+!i10b 1
+!s100 M0;WPN<z3ZB8;GUOb0M;80
+I7WWG`AlZ1ne:U5fNS4Gf71
+R3
+!s105 tb_compression_core_sv_unit
+S1
+R0
+w1764529557
+8tb_compression_core.sv
+Ftb_compression_core.sv
+L0 18
+R4
+r1
+!s85 0
+31
+!s108 1764529569.000000
+!s107 tb_compression_core.sv|
+!s90 tb_compression_core.sv|
+!i113 1
+R8
+vtb_compression_core_new
+R1
+!s110 1764530169
+!i10b 1
+!s100 jm3e3G=?m>EA]JaQ[jI;T2
+IH[W]9d2AVYRTJ<=EbSX2D3
+R3
+!s105 tb_compression_core_new_sv_unit
+S1
+R0
+w1764530164
+8tb_compression_core_new.sv
+Ftb_compression_core_new.sv
+L0 3
+R4
+r1
+!s85 0
+31
+!s108 1764530169.000000
+!s107 tb_compression_core_new.sv|
+!s90 tb_compression_core_new.sv|
+!i113 1
+R8
+vtb_top
+R1
+!s110 1764530496
+!i10b 1
+!s100 `fKj6_5902FfOPoiU:3On2
+IFGE6iPD8=9nk<D=iTz8h^2
+R3
+!s105 tb_top_sv_unit
+S1
+R0
+w1764530495
+8..\test\tb_top.sv
+F..\test\tb_top.sv
+L0 19
+R4
+r1
+!s85 0
+31
+!s108 1764530496.000000
+!s107 ..\test\tb_top.sv|
+!s90 ..\test\tb_top.sv|
+!i113 1
+R8
+vtop
+R1
+!s110 1764530539
+!i10b 1
+!s100 nno?UkLCjNgakdRFe84Pg1
+II]f?N2UFhL4J8@FOQkI;k1
+R3
+!s105 top_sv_unit
+S1
+R0
+w1764530533
+8top.sv
+Ftop.sv
+Z9 L0 17
+R4
+r1
+!s85 0
+31
+!s108 1764530539.000000
+!s107 top.sv|
+!s90 top.sv|
+!i113 1
+R8
+vuart_tx
+R1
+R2
+!i10b 1
+!s100 ?Ai<Z5G=5gV;FIaVX5b?X1
+IJj0AU_gmB6BnB4N_Ce<SD3
+R3
+!s105 uart_tx_sv_unit
+S1
+R0
+w1764485108
+8uart_tx.sv
+Fuart_tx.sv
+R9
+R4
+r1
+!s85 0
+31
+R5
+R6
+R7
+!i113 1
+R8

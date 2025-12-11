@@ -1,0 +1,544 @@
+Analysis & Synthesis report for RLE
+Tue Dec  2 02:13:30 2025
+Quartus Prime Version 25.1std.0 Build 1129 10/21/2025 SC Lite Edition
+
+
+---------------------
+; Table of Contents ;
+---------------------
+  1. Legal Notice
+  2. Analysis & Synthesis Summary
+  3. Analysis & Synthesis Settings
+  4. Parallel Compilation
+  5. Analysis & Synthesis Source Files Read
+  6. Analysis & Synthesis Resource Usage Summary
+  7. Analysis & Synthesis Resource Utilization by Entity
+  8. State Machine - |top|prev_state
+  9. State Machine - |top|sys_state
+ 10. State Machine - |top|uart_tx:UART|state
+ 11. State Machine - |top|sdram_controller:SDRAM|state
+ 12. Registers Removed During Synthesis
+ 13. General Register Statistics
+ 14. Inverted Register Statistics
+ 15. Multiplexer Restructuring Statistics (Restructuring Performed)
+ 16. Parameter Settings for User Entity Instance: uart_tx:UART
+ 17. Port Connectivity Checks: "sdram_controller:SDRAM"
+ 18. Post-Synthesis Netlist Statistics for Top Partition
+ 19. Elapsed Time Per Partition
+ 20. Analysis & Synthesis Messages
+
+
+
+----------------
+; Legal Notice ;
+----------------
+Copyright (C) 2025  Altera Corporation. All rights reserved.
+Your use of Altera Corporation's design tools, logic functions 
+and other software and tools, and any partner logic 
+functions, and any output files from any of the foregoing 
+(including device programming or simulation files), and any 
+associated documentation or information are expressly subject 
+to the terms and conditions of the Altera Program License 
+Subscription Agreement, the Altera Quartus Prime License Agreement,
+the Altera IP License Agreement, or other applicable license
+agreement, including, without limitation, that your use is for
+the sole purpose of programming logic devices manufactured by
+Altera and sold by Altera or its authorized distributors.  Please
+refer to the Altera Software License Subscription Agreements 
+on the Quartus Prime software download page.
+
+
+
++--------------------------------------------------------------------------------------+
+; Analysis & Synthesis Summary                                                         ;
++------------------------------------+-------------------------------------------------+
+; Analysis & Synthesis Status        ; Successful - Tue Dec  2 02:13:30 2025           ;
+; Quartus Prime Version              ; 25.1std.0 Build 1129 10/21/2025 SC Lite Edition ;
+; Revision Name                      ; RLE                                             ;
+; Top-level Entity Name              ; top                                             ;
+; Family                             ; Cyclone IV E                                    ;
+; Total logic elements               ; 4,848                                           ;
+;     Total combinational functions  ; 2,138                                           ;
+;     Dedicated logic registers      ; 2,867                                           ;
+; Total registers                    ; 2867                                            ;
+; Total pins                         ; 45                                              ;
+; Total virtual pins                 ; 0                                               ;
+; Total memory bits                  ; 0                                               ;
+; Embedded Multiplier 9-bit elements ; 0                                               ;
+; Total PLLs                         ; 0                                               ;
++------------------------------------+-------------------------------------------------+
+
+
++------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Settings                                                                              ;
++------------------------------------------------------------------+--------------------+--------------------+
+; Option                                                           ; Setting            ; Default Value      ;
++------------------------------------------------------------------+--------------------+--------------------+
+; Device                                                           ; EP4CE22F17C6       ;                    ;
+; Top-level entity name                                            ; top                ; RLE                ;
+; Family name                                                      ; Cyclone IV E       ; Cyclone V          ;
+; Use smart compilation                                            ; Off                ; Off                ;
+; Enable parallel Assembler and Timing Analyzer during compilation ; On                 ; On                 ;
+; Enable compact report table                                      ; Off                ; Off                ;
+; Restructure Multiplexers                                         ; Auto               ; Auto               ;
+; Create Debugging Nodes for IP Cores                              ; Off                ; Off                ;
+; Preserve fewer node names                                        ; On                 ; On                 ;
+; Intel FPGA IP Evaluation Mode                                    ; Enable             ; Enable             ;
+; Verilog Version                                                  ; Verilog_2001       ; Verilog_2001       ;
+; VHDL Version                                                     ; VHDL_1993          ; VHDL_1993          ;
+; State Machine Processing                                         ; Auto               ; Auto               ;
+; Safe State Machine                                               ; Off                ; Off                ;
+; Extract Verilog State Machines                                   ; On                 ; On                 ;
+; Extract VHDL State Machines                                      ; On                 ; On                 ;
+; Ignore Verilog initial constructs                                ; Off                ; Off                ;
+; Iteration limit for constant Verilog loops                       ; 5000               ; 5000               ;
+; Iteration limit for non-constant Verilog loops                   ; 250                ; 250                ;
+; Add Pass-Through Logic to Inferred RAMs                          ; On                 ; On                 ;
+; Infer RAMs from Raw Logic                                        ; On                 ; On                 ;
+; Parallel Synthesis                                               ; On                 ; On                 ;
+; DSP Block Balancing                                              ; Auto               ; Auto               ;
+; NOT Gate Push-Back                                               ; On                 ; On                 ;
+; Power-Up Don't Care                                              ; On                 ; On                 ;
+; Remove Redundant Logic Cells                                     ; Off                ; Off                ;
+; Remove Duplicate Registers                                       ; On                 ; On                 ;
+; Ignore CARRY Buffers                                             ; Off                ; Off                ;
+; Ignore CASCADE Buffers                                           ; Off                ; Off                ;
+; Ignore GLOBAL Buffers                                            ; Off                ; Off                ;
+; Ignore ROW GLOBAL Buffers                                        ; Off                ; Off                ;
+; Ignore LCELL Buffers                                             ; Off                ; Off                ;
+; Ignore SOFT Buffers                                              ; On                 ; On                 ;
+; Limit AHDL Integers to 32 Bits                                   ; Off                ; Off                ;
+; Optimization Technique                                           ; Balanced           ; Balanced           ;
+; Carry Chain Length                                               ; 70                 ; 70                 ;
+; Auto Carry Chains                                                ; On                 ; On                 ;
+; Auto Open-Drain Pins                                             ; On                 ; On                 ;
+; Perform WYSIWYG Primitive Resynthesis                            ; Off                ; Off                ;
+; Auto ROM Replacement                                             ; On                 ; On                 ;
+; Auto RAM Replacement                                             ; On                 ; On                 ;
+; Auto DSP Block Replacement                                       ; On                 ; On                 ;
+; Auto Shift Register Replacement                                  ; Auto               ; Auto               ;
+; Allow Shift Register Merging across Hierarchies                  ; Auto               ; Auto               ;
+; Auto Clock Enable Replacement                                    ; On                 ; On                 ;
+; Strict RAM Replacement                                           ; Off                ; Off                ;
+; Allow Synchronous Control Signals                                ; On                 ; On                 ;
+; Force Use of Synchronous Clear Signals                           ; Off                ; Off                ;
+; Auto RAM Block Balancing                                         ; On                 ; On                 ;
+; Auto RAM to Logic Cell Conversion                                ; Off                ; Off                ;
+; Auto Resource Sharing                                            ; Off                ; Off                ;
+; Allow Any RAM Size For Recognition                               ; Off                ; Off                ;
+; Allow Any ROM Size For Recognition                               ; Off                ; Off                ;
+; Allow Any Shift Register Size For Recognition                    ; Off                ; Off                ;
+; Use LogicLock Constraints during Resource Balancing              ; On                 ; On                 ;
+; Ignore translate_off and synthesis_off directives                ; Off                ; Off                ;
+; Timing-Driven Synthesis                                          ; On                 ; On                 ;
+; Report Parameter Settings                                        ; On                 ; On                 ;
+; Report Source Assignments                                        ; On                 ; On                 ;
+; Report Connectivity Checks                                       ; On                 ; On                 ;
+; Ignore Maximum Fan-Out Assignments                               ; Off                ; Off                ;
+; Synchronization Register Chain Length                            ; 2                  ; 2                  ;
+; Power Optimization During Synthesis                              ; Normal compilation ; Normal compilation ;
+; HDL message level                                                ; Level2             ; Level2             ;
+; Suppress Register Optimization Related Messages                  ; Off                ; Off                ;
+; Number of Removed Registers Reported in Synthesis Report         ; 5000               ; 5000               ;
+; Number of Swept Nodes Reported in Synthesis Report               ; 5000               ; 5000               ;
+; Number of Inverted Registers Reported in Synthesis Report        ; 100                ; 100                ;
+; Clock MUX Protection                                             ; On                 ; On                 ;
+; Auto Gated Clock Conversion                                      ; Off                ; Off                ;
+; Block Design Naming                                              ; Auto               ; Auto               ;
+; SDC constraint protection                                        ; Off                ; Off                ;
+; Synthesis Effort                                                 ; Auto               ; Auto               ;
+; Shift Register Replacement - Allow Asynchronous Clear Signal     ; On                 ; On                 ;
+; Pre-Mapping Resynthesis Optimization                             ; Off                ; Off                ;
+; Analysis & Synthesis Message Level                               ; Medium             ; Medium             ;
+; Disable Register Merging Across Hierarchies                      ; Auto               ; Auto               ;
+; Resource Aware Inference For Block RAM                           ; On                 ; On                 ;
++------------------------------------------------------------------+--------------------+--------------------+
+
+
++------------------------------------------+
+; Parallel Compilation                     ;
++----------------------------+-------------+
+; Processors                 ; Number      ;
++----------------------------+-------------+
+; Number detected on machine ; 16          ;
+; Maximum allowed            ; 10          ;
+;                            ;             ;
+; Average used               ; 1.01        ;
+; Maximum used               ; 10          ;
+;                            ;             ;
+; Usage by Processor         ; % Time Used ;
+;     Processor 1            ; 100.0%      ;
+;     Processor 2            ;   0.1%      ;
+;     Processor 3            ;   0.1%      ;
+;     Processor 4            ;   0.1%      ;
+;     Processor 5            ;   0.1%      ;
+;     Processor 6            ;   0.1%      ;
+;     Processor 7            ;   0.1%      ;
+;     Processor 8            ;   0.1%      ;
+;     Processors 9-10        ;   0.1%      ;
++----------------------------+-------------+
+
+
++-----------------------------------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Source Files Read                                                                                                              ;
++----------------------------------+-----------------+------------------------------+-------------------------------------------------------+---------+
+; File Name with User-Entered Path ; Used in Netlist ; File Type                    ; File Name with Absolute Path                          ; Library ;
++----------------------------------+-----------------+------------------------------+-------------------------------------------------------+---------+
+; rtl/uart_tx.sv                   ; yes             ; User SystemVerilog HDL File  ; D:/RLE Based compression/rtl/uart_tx.sv               ;         ;
+; rtl/top.sv                       ; yes             ; User SystemVerilog HDL File  ; D:/RLE Based compression/rtl/top.sv                   ;         ;
+; rtl/sdram_controller.sv          ; yes             ; User SystemVerilog HDL File  ; D:/RLE Based compression/rtl/sdram_controller.sv      ;         ;
+; rtl/compression_core.sv          ; yes             ; User SystemVerilog HDL File  ; D:/RLE Based compression/rtl/compression_core.sv      ;         ;
+; rtl/compressed_serializer.sv     ; yes             ; User SystemVerilog HDL File  ; D:/RLE Based compression/rtl/compressed_serializer.sv ;         ;
+; rtl/coding_matrix_rom.sv         ; yes             ; User SystemVerilog HDL File  ; D:/RLE Based compression/rtl/coding_matrix_rom.sv     ;         ;
++----------------------------------+-----------------+------------------------------+-------------------------------------------------------+---------+
+
+
++--------------------------------------------------------------+
+; Analysis & Synthesis Resource Usage Summary                  ;
++---------------------------------------------+----------------+
+; Resource                                    ; Usage          ;
++---------------------------------------------+----------------+
+; Estimated Total logic elements              ; 4,848          ;
+;                                             ;                ;
+; Total combinational functions               ; 2138           ;
+; Logic element usage by number of LUT inputs ;                ;
+;     -- 4 input functions                    ; 1924           ;
+;     -- 3 input functions                    ; 92             ;
+;     -- <=2 input functions                  ; 122            ;
+;                                             ;                ;
+; Logic elements by mode                      ;                ;
+;     -- normal mode                          ; 2042           ;
+;     -- arithmetic mode                      ; 96             ;
+;                                             ;                ;
+; Total registers                             ; 2867           ;
+;     -- Dedicated logic registers            ; 2867           ;
+;     -- I/O registers                        ; 0              ;
+;                                             ;                ;
+; I/O pins                                    ; 45             ;
+;                                             ;                ;
+; Embedded Multiplier 9-bit elements          ; 0              ;
+;                                             ;                ;
+; Maximum fan-out node                        ; CLOCK_50~input ;
+; Maximum fan-out                             ; 2868           ;
+; Total fan-out                               ; 18360          ;
+; Average fan-out                             ; 3.59           ;
++---------------------------------------------+----------------+
+
+
++------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Resource Utilization by Entity                                                                                                                                                                                                        ;
++---------------------------------------+---------------------+---------------------------+-------------+--------------+---------+-----------+------+--------------+--------------------------------------------------+-----------------------+--------------+
+; Compilation Hierarchy Node            ; Combinational ALUTs ; Dedicated Logic Registers ; Memory Bits ; DSP Elements ; DSP 9x9 ; DSP 18x18 ; Pins ; Virtual Pins ; Full Hierarchy Name                              ; Entity Name           ; Library Name ;
++---------------------------------------+---------------------+---------------------------+-------------+--------------+---------+-----------+------+--------------+--------------------------------------------------+-----------------------+--------------+
+; |top                                  ; 2138 (27)           ; 2867 (37)                 ; 0           ; 0            ; 0       ; 0         ; 45   ; 0            ; |top                                             ; top                   ; work         ;
+;    |compressed_serializer:SERIALIZER| ; 898 (898)           ; 1355 (1355)               ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |top|compressed_serializer:SERIALIZER            ; compressed_serializer ; work         ;
+;    |compression_core:CORE|            ; 1092 (1079)         ; 1380 (1380)               ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |top|compression_core:CORE                       ; compression_core      ; work         ;
+;       |coding_matrix_rom:ROM|         ; 13 (13)             ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |top|compression_core:CORE|coding_matrix_rom:ROM ; coding_matrix_rom     ; work         ;
+;    |sdram_controller:SDRAM|           ; 59 (59)             ; 62 (62)                   ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |top|sdram_controller:SDRAM                      ; sdram_controller      ; work         ;
+;    |uart_tx:UART|                     ; 62 (62)             ; 33 (33)                   ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |top|uart_tx:UART                                ; uart_tx               ; work         ;
++---------------------------------------+---------------------+---------------------------+-------------+--------------+---------+-----------+------+--------------+--------------------------------------------------+-----------------------+--------------+
+Note: For table entries with two numbers listed, the numbers in parentheses indicate the number of resources of the given type used by the specific entity alone. The numbers listed outside of parentheses indicate the total resources of the given type used by the specific entity and all of its sub-entities in the hierarchy.
+
+
+Encoding Type:  One-Hot
++---------------------------------------------------------------------------------------------------------------------------------------------+
+; State Machine - |top|prev_state                                                                                                             ;
++-------------------------+---------------------+-----------------------+-------------------------+---------------------+---------------------+
+; Name                    ; prev_state.SYS_SEND ; prev_state.SYS_BUFFER ; prev_state.SYS_COMPRESS ; prev_state.SYS_IDLE ; prev_state.SYS_WAIT ;
++-------------------------+---------------------+-----------------------+-------------------------+---------------------+---------------------+
+; prev_state.SYS_IDLE     ; 0                   ; 0                     ; 0                       ; 0                   ; 0                   ;
+; prev_state.SYS_COMPRESS ; 0                   ; 0                     ; 1                       ; 1                   ; 0                   ;
+; prev_state.SYS_BUFFER   ; 0                   ; 1                     ; 0                       ; 1                   ; 0                   ;
+; prev_state.SYS_SEND     ; 1                   ; 0                     ; 0                       ; 1                   ; 0                   ;
+; prev_state.SYS_WAIT     ; 0                   ; 0                     ; 0                       ; 1                   ; 1                   ;
++-------------------------+---------------------+-----------------------+-------------------------+---------------------+---------------------+
+
+
+Encoding Type:  One-Hot
++---------------------------------------------------------------------------------------------------------------------------------------+
+; State Machine - |top|sys_state                                                                                                        ;
++------------------------+--------------------+----------------------+------------------------+--------------------+--------------------+
+; Name                   ; sys_state.SYS_SEND ; sys_state.SYS_BUFFER ; sys_state.SYS_COMPRESS ; sys_state.SYS_IDLE ; sys_state.SYS_WAIT ;
++------------------------+--------------------+----------------------+------------------------+--------------------+--------------------+
+; sys_state.SYS_IDLE     ; 0                  ; 0                    ; 0                      ; 0                  ; 0                  ;
+; sys_state.SYS_COMPRESS ; 0                  ; 0                    ; 1                      ; 1                  ; 0                  ;
+; sys_state.SYS_BUFFER   ; 0                  ; 1                    ; 0                      ; 1                  ; 0                  ;
+; sys_state.SYS_SEND     ; 1                  ; 0                    ; 0                      ; 1                  ; 0                  ;
+; sys_state.SYS_WAIT     ; 0                  ; 0                    ; 0                      ; 1                  ; 1                  ;
++------------------------+--------------------+----------------------+------------------------+--------------------+--------------------+
+
+
+Encoding Type:  One-Hot
++-----------------------------------------------------------------------------------+
+; State Machine - |top|uart_tx:UART|state                                           ;
++-----------------+----------------+-----------------+-----------------+------------+
+; Name            ; state.STOP_BIT ; state.DATA_BITS ; state.START_BIT ; state.IDLE ;
++-----------------+----------------+-----------------+-----------------+------------+
+; state.IDLE      ; 0              ; 0               ; 0               ; 0          ;
+; state.START_BIT ; 0              ; 0               ; 1               ; 1          ;
+; state.DATA_BITS ; 0              ; 1               ; 0               ; 1          ;
+; state.STOP_BIT  ; 1              ; 0               ; 0               ; 1          ;
++-----------------+----------------+-----------------+-----------------+------------+
+
+
+Encoding Type:  One-Hot
++---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; State Machine - |top|sdram_controller:SDRAM|state                                                                                                                                     ;
++----------------------+-----------------+------------+----------------+------------+----------------+---------------------+---------------------+----------------------+---------------+
+; Name                 ; state.WAIT_READ ; state.READ ; state.ACTIVATE ; state.IDLE ; state.INIT_MRS ; state.INIT_AUTOREF2 ; state.INIT_AUTOREF1 ; state.INIT_PRECHARGE ; state.REFRESH ;
++----------------------+-----------------+------------+----------------+------------+----------------+---------------------+---------------------+----------------------+---------------+
+; state.INIT_PRECHARGE ; 0               ; 0          ; 0              ; 0          ; 0              ; 0                   ; 0                   ; 0                    ; 0             ;
+; state.INIT_AUTOREF1  ; 0               ; 0          ; 0              ; 0          ; 0              ; 0                   ; 1                   ; 1                    ; 0             ;
+; state.INIT_AUTOREF2  ; 0               ; 0          ; 0              ; 0          ; 0              ; 1                   ; 0                   ; 1                    ; 0             ;
+; state.INIT_MRS       ; 0               ; 0          ; 0              ; 0          ; 1              ; 0                   ; 0                   ; 1                    ; 0             ;
+; state.IDLE           ; 0               ; 0          ; 0              ; 1          ; 0              ; 0                   ; 0                   ; 1                    ; 0             ;
+; state.ACTIVATE       ; 0               ; 0          ; 1              ; 0          ; 0              ; 0                   ; 0                   ; 1                    ; 0             ;
+; state.READ           ; 0               ; 1          ; 0              ; 0          ; 0              ; 0                   ; 0                   ; 1                    ; 0             ;
+; state.WAIT_READ      ; 1               ; 0          ; 0              ; 0          ; 0              ; 0                   ; 0                   ; 1                    ; 0             ;
+; state.REFRESH        ; 0               ; 0          ; 0              ; 0          ; 0              ; 0                   ; 0                   ; 1                    ; 1             ;
++----------------------+-----------------+------------+----------------+------------+----------------+---------------------+---------------------+----------------------+---------------+
+
+
++---------------------------------------------------------------------------------------------------+
+; Registers Removed During Synthesis                                                                ;
++-----------------------------------------+---------------------------------------------------------+
+; Register name                           ; Reason for Removal                                      ;
++-----------------------------------------+---------------------------------------------------------+
+; sdram_controller:SDRAM|DRAM_ADDR[11,12] ; Merged with sdram_controller:SDRAM|DRAM_ADDR[10]        ;
+; sdram_controller:SDRAM|DRAM_ADDR[9,10]  ; Stuck at GND due to stuck port data_in                  ;
+; prev_state.SYS_IDLE                     ; Lost fanout                                             ;
+; prev_state.SYS_BUFFER                   ; Lost fanout                                             ;
+; prev_state.SYS_WAIT                     ; Lost fanout                                             ;
+; prev_state~4                            ; Lost fanout                                             ;
+; prev_state~5                            ; Lost fanout                                             ;
+; sys_state~4                             ; Lost fanout                                             ;
+; sys_state~5                             ; Lost fanout                                             ;
+; uart_tx:UART|state~4                    ; Lost fanout                                             ;
+; uart_tx:UART|state~5                    ; Lost fanout                                             ;
+; sdram_controller:SDRAM|state~4          ; Lost fanout                                             ;
+; sdram_controller:SDRAM|state~5          ; Lost fanout                                             ;
+; sdram_controller:SDRAM|state~6          ; Lost fanout                                             ;
+; sys_state.SYS_IDLE                      ; Merged with sdram_controller:SDRAM|state.INIT_PRECHARGE ;
+; Total Number of Removed Registers = 17  ;                                                         ;
++-----------------------------------------+---------------------------------------------------------+
+
+
++------------------------------------------------------+
+; General Register Statistics                          ;
++----------------------------------------------+-------+
+; Statistic                                    ; Value ;
++----------------------------------------------+-------+
+; Total registers                              ; 2867  ;
+; Number of registers using Synchronous Clear  ; 36    ;
+; Number of registers using Synchronous Load   ; 8     ;
+; Number of registers using Asynchronous Clear ; 1523  ;
+; Number of registers using Asynchronous Load  ; 0     ;
+; Number of registers using Clock Enable       ; 2767  ;
+; Number of registers using Preset             ; 0     ;
++----------------------------------------------+-------+
+
+
++--------------------------------------------------+
+; Inverted Register Statistics                     ;
++----------------------------------------+---------+
+; Inverted Register                      ; Fan out ;
++----------------------------------------+---------+
+; uart_tx:UART|tx                        ; 2       ;
+; sdram_controller:SDRAM|DRAM_CAS_N      ; 2       ;
+; sdram_controller:SDRAM|DRAM_CS_N       ; 2       ;
+; sdram_controller:SDRAM|DRAM_RAS_N      ; 2       ;
+; sdram_controller:SDRAM|DRAM_WE_N       ; 2       ;
+; Total number of inverted registers = 5 ;         ;
++----------------------------------------+---------+
+
+
++--------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Multiplexer Restructuring Statistics (Restructuring Performed)                                                                                               ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+------------------------------------------------+
+; Multiplexer Inputs ; Bus Width ; Baseline Area ; Area if Restructured ; Saving if Restructured ; Registered ; Example Multiplexer Output                     ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+------------------------------------------------+
+; 3:1                ; 11 bits   ; 22 LEs        ; 11 LEs               ; 11 LEs                 ; Yes        ; |top|hist_count[1]                             ;
+; 3:1                ; 6 bits    ; 12 LEs        ; 6 LEs                ; 6 LEs                  ; Yes        ; |top|compressed_serializer:SERIALIZER|k_idx[0] ;
+; 4:1                ; 3 bits    ; 6 LEs         ; 6 LEs                ; 0 LEs                  ; Yes        ; |top|sdram_controller:SDRAM|DRAM_ADDR[1]       ;
+; 4:1                ; 3 bits    ; 6 LEs         ; 3 LEs                ; 3 LEs                  ; Yes        ; |top|uart_tx:UART|bit_idx[0]                   ;
+; 7:1                ; 32 bits   ; 128 LEs       ; 32 LEs               ; 96 LEs                 ; Yes        ; |top|compression_core:CORE|B[0][25]            ;
+; 7:1                ; 32 bits   ; 128 LEs       ; 32 LEs               ; 96 LEs                 ; Yes        ; |top|compression_core:CORE|B[1][28]            ;
+; 7:1                ; 32 bits   ; 128 LEs       ; 32 LEs               ; 96 LEs                 ; Yes        ; |top|compression_core:CORE|B[2][4]             ;
+; 7:1                ; 32 bits   ; 128 LEs       ; 32 LEs               ; 96 LEs                 ; Yes        ; |top|compression_core:CORE|B[3][9]             ;
+; 7:1                ; 32 bits   ; 128 LEs       ; 32 LEs               ; 96 LEs                 ; Yes        ; |top|compression_core:CORE|B[4][19]            ;
+; 7:1                ; 32 bits   ; 128 LEs       ; 32 LEs               ; 96 LEs                 ; Yes        ; |top|compression_core:CORE|B[5][0]             ;
+; 7:1                ; 32 bits   ; 128 LEs       ; 32 LEs               ; 96 LEs                 ; Yes        ; |top|compression_core:CORE|B[6][8]             ;
+; 7:1                ; 32 bits   ; 128 LEs       ; 32 LEs               ; 96 LEs                 ; Yes        ; |top|compression_core:CORE|B[7][27]            ;
+; 7:1                ; 32 bits   ; 128 LEs       ; 32 LEs               ; 96 LEs                 ; Yes        ; |top|compression_core:CORE|B[8][6]             ;
+; 7:1                ; 32 bits   ; 128 LEs       ; 32 LEs               ; 96 LEs                 ; Yes        ; |top|compression_core:CORE|B[9][27]            ;
+; 7:1                ; 32 bits   ; 128 LEs       ; 32 LEs               ; 96 LEs                 ; Yes        ; |top|compression_core:CORE|B[10][29]           ;
+; 7:1                ; 32 bits   ; 128 LEs       ; 32 LEs               ; 96 LEs                 ; Yes        ; |top|compression_core:CORE|B[11][19]           ;
+; 7:1                ; 32 bits   ; 128 LEs       ; 32 LEs               ; 96 LEs                 ; Yes        ; |top|compression_core:CORE|B[12][19]           ;
+; 7:1                ; 32 bits   ; 128 LEs       ; 32 LEs               ; 96 LEs                 ; Yes        ; |top|compression_core:CORE|B[13][19]           ;
+; 7:1                ; 32 bits   ; 128 LEs       ; 32 LEs               ; 96 LEs                 ; Yes        ; |top|compression_core:CORE|B[14][13]           ;
+; 7:1                ; 32 bits   ; 128 LEs       ; 32 LEs               ; 96 LEs                 ; Yes        ; |top|compression_core:CORE|B[15][13]           ;
+; 7:1                ; 32 bits   ; 128 LEs       ; 32 LEs               ; 96 LEs                 ; Yes        ; |top|compression_core:CORE|B[16][12]           ;
+; 7:1                ; 32 bits   ; 128 LEs       ; 32 LEs               ; 96 LEs                 ; Yes        ; |top|compression_core:CORE|B[17][29]           ;
+; 7:1                ; 32 bits   ; 128 LEs       ; 32 LEs               ; 96 LEs                 ; Yes        ; |top|compression_core:CORE|B[18][3]            ;
+; 7:1                ; 32 bits   ; 128 LEs       ; 32 LEs               ; 96 LEs                 ; Yes        ; |top|compression_core:CORE|B[19][30]           ;
+; 7:1                ; 32 bits   ; 128 LEs       ; 32 LEs               ; 96 LEs                 ; Yes        ; |top|compression_core:CORE|B[20][18]           ;
+; 7:1                ; 32 bits   ; 128 LEs       ; 32 LEs               ; 96 LEs                 ; Yes        ; |top|compression_core:CORE|B[21][1]            ;
+; 7:1                ; 32 bits   ; 128 LEs       ; 32 LEs               ; 96 LEs                 ; Yes        ; |top|compression_core:CORE|B[22][10]           ;
+; 7:1                ; 32 bits   ; 128 LEs       ; 32 LEs               ; 96 LEs                 ; Yes        ; |top|compression_core:CORE|B[23][3]            ;
+; 7:1                ; 32 bits   ; 128 LEs       ; 32 LEs               ; 96 LEs                 ; Yes        ; |top|compression_core:CORE|B[24][31]           ;
+; 7:1                ; 32 bits   ; 128 LEs       ; 32 LEs               ; 96 LEs                 ; Yes        ; |top|compression_core:CORE|B[25][21]           ;
+; 7:1                ; 32 bits   ; 128 LEs       ; 32 LEs               ; 96 LEs                 ; Yes        ; |top|compression_core:CORE|B[26][4]            ;
+; 7:1                ; 32 bits   ; 128 LEs       ; 32 LEs               ; 96 LEs                 ; Yes        ; |top|compression_core:CORE|B[27][11]           ;
+; 7:1                ; 32 bits   ; 128 LEs       ; 32 LEs               ; 96 LEs                 ; Yes        ; |top|compression_core:CORE|B[28][9]            ;
+; 7:1                ; 32 bits   ; 128 LEs       ; 32 LEs               ; 96 LEs                 ; Yes        ; |top|compression_core:CORE|B[29][24]           ;
+; 7:1                ; 32 bits   ; 128 LEs       ; 32 LEs               ; 96 LEs                 ; Yes        ; |top|compression_core:CORE|B[30][26]           ;
+; 7:1                ; 32 bits   ; 128 LEs       ; 32 LEs               ; 96 LEs                 ; Yes        ; |top|compression_core:CORE|B[31][7]            ;
+; 7:1                ; 32 bits   ; 128 LEs       ; 32 LEs               ; 96 LEs                 ; Yes        ; |top|compression_core:CORE|B[32][30]           ;
+; 7:1                ; 32 bits   ; 128 LEs       ; 32 LEs               ; 96 LEs                 ; Yes        ; |top|compression_core:CORE|B[33][9]            ;
+; 7:1                ; 32 bits   ; 128 LEs       ; 32 LEs               ; 96 LEs                 ; Yes        ; |top|compression_core:CORE|B[34][30]           ;
+; 7:1                ; 32 bits   ; 128 LEs       ; 32 LEs               ; 96 LEs                 ; Yes        ; |top|compression_core:CORE|B[35][7]            ;
+; 7:1                ; 32 bits   ; 128 LEs       ; 32 LEs               ; 96 LEs                 ; Yes        ; |top|compression_core:CORE|B[36][25]           ;
+; 7:1                ; 32 bits   ; 128 LEs       ; 32 LEs               ; 96 LEs                 ; Yes        ; |top|compression_core:CORE|B[37][10]           ;
+; 7:1                ; 32 bits   ; 128 LEs       ; 32 LEs               ; 96 LEs                 ; Yes        ; |top|compression_core:CORE|B[38][13]           ;
+; 7:1                ; 32 bits   ; 128 LEs       ; 32 LEs               ; 96 LEs                 ; Yes        ; |top|compression_core:CORE|B[39][6]            ;
+; 7:1                ; 32 bits   ; 128 LEs       ; 32 LEs               ; 96 LEs                 ; Yes        ; |top|compression_core:CORE|B[40][9]            ;
+; 7:1                ; 32 bits   ; 128 LEs       ; 32 LEs               ; 96 LEs                 ; Yes        ; |top|compression_core:CORE|B[41][9]            ;
+; 8:1                ; 2 bits    ; 10 LEs        ; 4 LEs                ; 6 LEs                  ; Yes        ; |top|compression_core:CORE|state[0]            ;
+; 256:1              ; 8 bits    ; 1360 LEs      ; 896 LEs              ; 464 LEs                ; Yes        ; |top|uart_tx:UART|shift_reg[4]                 ;
+; 3:1                ; 3 bits    ; 6 LEs         ; 6 LEs                ; 0 LEs                  ; No         ; |top|sdram_controller:SDRAM|next_state         ;
+; 6:1                ; 2 bits    ; 8 LEs         ; 4 LEs                ; 4 LEs                  ; No         ; |top|Selector1                                 ;
+; 64:1               ; 32 bits   ; 1344 LEs      ; 896 LEs              ; 448 LEs                ; No         ; |top|compression_core:CORE|Mux26               ;
+; 6:1                ; 2 bits    ; 8 LEs         ; 4 LEs                ; 4 LEs                  ; No         ; |top|uart_tx:UART|Selector3                    ;
+; 8:1                ; 2 bits    ; 10 LEs        ; 4 LEs                ; 6 LEs                  ; No         ; |top|uart_tx:UART|Selector0                    ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+------------------------------------------------+
+
+
++-----------------------------------------------------------+
+; Parameter Settings for User Entity Instance: uart_tx:UART ;
++----------------+-------+----------------------------------+
+; Parameter Name ; Value ; Type                             ;
++----------------+-------+----------------------------------+
+; BAUD_DIV       ; 434   ; Signed Integer                   ;
++----------------+-------+----------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++------------------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "sdram_controller:SDRAM"                                                                     ;
++--------------+--------+----------+-------------------------------------------------------------------------------------+
+; Port         ; Type   ; Severity ; Details                                                                             ;
++--------------+--------+----------+-------------------------------------------------------------------------------------+
+; addr[24..11] ; Input  ; Info     ; Stuck at GND                                                                        ;
+; ready        ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
++--------------+--------+----------+-------------------------------------------------------------------------------------+
+
+
++-----------------------------------------------------+
+; Post-Synthesis Netlist Statistics for Top Partition ;
++-----------------------+-----------------------------+
+; Type                  ; Count                       ;
++-----------------------+-----------------------------+
+; boundary_port         ; 45                          ;
+; cycloneiii_ff         ; 2867                        ;
+;     CLR               ; 89                          ;
+;     CLR SCLR          ; 11                          ;
+;     ENA               ; 1344                        ;
+;     ENA CLR           ; 1398                        ;
+;     ENA CLR SCLR      ; 17                          ;
+;     ENA CLR SCLR SLD  ; 8                           ;
+; cycloneiii_io_obuf    ; 16                          ;
+; cycloneiii_lcell_comb ; 2145                        ;
+;     arith             ; 96                          ;
+;         2 data inputs ; 80                          ;
+;         3 data inputs ; 16                          ;
+;     normal            ; 2049                        ;
+;         0 data inputs ; 2                           ;
+;         1 data inputs ; 14                          ;
+;         2 data inputs ; 33                          ;
+;         3 data inputs ; 76                          ;
+;         4 data inputs ; 1924                        ;
+;                       ;                             ;
+; Max LUT depth         ; 11.10                       ;
+; Average LUT depth     ; 6.64                        ;
++-----------------------+-----------------------------+
+
+
++-------------------------------+
+; Elapsed Time Per Partition    ;
++----------------+--------------+
+; Partition Name ; Elapsed Time ;
++----------------+--------------+
+; Top            ; 00:00:04     ;
++----------------+--------------+
+
+
++-------------------------------+
+; Analysis & Synthesis Messages ;
++-------------------------------+
+Info: *******************************************************************
+Info: Running Quartus Prime Analysis & Synthesis
+    Info: Version 25.1std.0 Build 1129 10/21/2025 SC Lite Edition
+    Info: Processing started: Tue Dec  2 02:13:18 2025
+Info: Command: quartus_map --read_settings_files=on --write_settings_files=off RLE -c RLE
+Warning (18236): Number of processors has not been specified which may cause overloading on shared machines.  Set the global assignment NUM_PARALLEL_PROCESSORS in your QSF to an appropriate value for best performance.
+Info (20030): Parallel compilation is enabled and will use 10 of the 10 processors detected
+Info (12021): Found 1 design units, including 1 entities, in source file rtl/uart_tx.sv
+    Info (12023): Found entity 1: uart_tx File: D:/RLE Based compression/rtl/uart_tx.sv Line: 8
+Info (12021): Found 1 design units, including 1 entities, in source file rtl/top.sv
+    Info (12023): Found entity 1: top File: D:/RLE Based compression/rtl/top.sv Line: 17
+Info (12021): Found 1 design units, including 1 entities, in source file rtl/sdram_controller.sv
+    Info (12023): Found entity 1: sdram_controller File: D:/RLE Based compression/rtl/sdram_controller.sv Line: 14
+Info (12021): Found 1 design units, including 1 entities, in source file rtl/compression_core.sv
+    Info (12023): Found entity 1: compression_core File: D:/RLE Based compression/rtl/compression_core.sv Line: 15
+Info (12021): Found 1 design units, including 1 entities, in source file rtl/compressed_serializer.sv
+    Info (12023): Found entity 1: compressed_serializer File: D:/RLE Based compression/rtl/compressed_serializer.sv Line: 25
+Info (12021): Found 1 design units, including 1 entities, in source file rtl/coding_matrix_rom.sv
+    Info (12023): Found entity 1: coding_matrix_rom File: D:/RLE Based compression/rtl/coding_matrix_rom.sv Line: 26
+Info (12127): Elaborating entity "top" for the top level hierarchy
+Warning (10230): Verilog HDL assignment warning at top.sv(146): truncated value with size 32 to match size of target (11) File: D:/RLE Based compression/rtl/top.sv Line: 146
+Info (12128): Elaborating entity "sdram_controller" for hierarchy "sdram_controller:SDRAM" File: D:/RLE Based compression/rtl/top.sv Line: 91
+Warning (10230): Verilog HDL assignment warning at sdram_controller.sv(107): truncated value with size 32 to match size of target (13) File: D:/RLE Based compression/rtl/sdram_controller.sv Line: 107
+Warning (10230): Verilog HDL assignment warning at sdram_controller.sv(117): truncated value with size 32 to match size of target (10) File: D:/RLE Based compression/rtl/sdram_controller.sv Line: 117
+Info (12128): Elaborating entity "compression_core" for hierarchy "compression_core:CORE" File: D:/RLE Based compression/rtl/top.sv Line: 173
+Warning (10230): Verilog HDL assignment warning at compression_core.sv(181): truncated value with size 32 to match size of target (6) File: D:/RLE Based compression/rtl/compression_core.sv Line: 181
+Warning (10230): Verilog HDL assignment warning at compression_core.sv(190): truncated value with size 32 to match size of target (10) File: D:/RLE Based compression/rtl/compression_core.sv Line: 190
+Info (12128): Elaborating entity "coding_matrix_rom" for hierarchy "compression_core:CORE|coding_matrix_rom:ROM" File: D:/RLE Based compression/rtl/compression_core.sv Line: 46
+Warning (10764): Verilog HDL warning at coding_matrix_rom.sv(60): converting signed shift amount to unsigned File: D:/RLE Based compression/rtl/coding_matrix_rom.sv Line: 60
+Warning (10230): Verilog HDL assignment warning at coding_matrix_rom.sv(60): truncated value with size 32 to match size of target (1) File: D:/RLE Based compression/rtl/coding_matrix_rom.sv Line: 60
+Info (12128): Elaborating entity "compressed_serializer" for hierarchy "compressed_serializer:SERIALIZER" File: D:/RLE Based compression/rtl/top.sv Line: 196
+Warning (10230): Verilog HDL assignment warning at compressed_serializer.sv(118): truncated value with size 32 to match size of target (2) File: D:/RLE Based compression/rtl/compressed_serializer.sv Line: 118
+Warning (10230): Verilog HDL assignment warning at compressed_serializer.sv(121): truncated value with size 32 to match size of target (6) File: D:/RLE Based compression/rtl/compressed_serializer.sv Line: 121
+Warning (10230): Verilog HDL assignment warning at compressed_serializer.sv(126): truncated value with size 32 to match size of target (8) File: D:/RLE Based compression/rtl/compressed_serializer.sv Line: 126
+Info (12128): Elaborating entity "uart_tx" for hierarchy "uart_tx:UART" File: D:/RLE Based compression/rtl/top.sv Line: 214
+Warning (10230): Verilog HDL assignment warning at uart_tx.sv(34): truncated value with size 32 to match size of target (16) File: D:/RLE Based compression/rtl/uart_tx.sv Line: 34
+Warning (10230): Verilog HDL assignment warning at uart_tx.sv(131): truncated value with size 32 to match size of target (3) File: D:/RLE Based compression/rtl/uart_tx.sv Line: 131
+Info (13000): Registers with preset signals will power-up high File: D:/RLE Based compression/rtl/uart_tx.sv Line: 19
+Info (13003): DEV_CLRn pin will set, and not reset, register with preset signal due to NOT Gate Push-Back
+Warning (13024): Output pins are stuck at VCC or GND
+    Warning (13410): Pin "DRAM_ADDR[9]" is stuck at GND File: D:/RLE Based compression/rtl/top.sv Line: 26
+    Warning (13410): Pin "DRAM_ADDR[10]" is stuck at GND File: D:/RLE Based compression/rtl/top.sv Line: 26
+    Warning (13410): Pin "DRAM_ADDR[11]" is stuck at GND File: D:/RLE Based compression/rtl/top.sv Line: 26
+    Warning (13410): Pin "DRAM_ADDR[12]" is stuck at GND File: D:/RLE Based compression/rtl/top.sv Line: 26
+    Warning (13410): Pin "DRAM_CKE" is stuck at VCC File: D:/RLE Based compression/rtl/top.sv Line: 29
+    Warning (13410): Pin "DRAM_LDQM" is stuck at GND File: D:/RLE Based compression/rtl/top.sv Line: 32
+    Warning (13410): Pin "DRAM_UDQM" is stuck at GND File: D:/RLE Based compression/rtl/top.sv Line: 33
+Info (286030): Timing-Driven Synthesis is running
+Info (17049): 12 registers lost all their fanouts during netlist optimizations.
+Info (16010): Generating hard_block partition "hard_block:auto_generated_inst"
+    Info (16011): Adding 0 node(s), including 0 DDIO, 0 PLL, 0 transceiver and 0 LCELL
+Warning (21074): Design contains 3 input pin(s) that do not drive logic
+    Warning (15610): No output dependent on input pin "KEY[1]" File: D:/RLE Based compression/rtl/top.sv Line: 20
+    Warning (15610): No output dependent on input pin "KEY[2]" File: D:/RLE Based compression/rtl/top.sv Line: 20
+    Warning (15610): No output dependent on input pin "KEY[3]" File: D:/RLE Based compression/rtl/top.sv Line: 20
+Info (21057): Implemented 4928 device resources after synthesis - the final resource count might be different
+    Info (21058): Implemented 5 input pins
+    Info (21059): Implemented 24 output pins
+    Info (21060): Implemented 16 bidirectional pins
+    Info (21061): Implemented 4883 logic cells
+Info: Quartus Prime Analysis & Synthesis was successful. 0 errors, 25 warnings
+    Info: Peak virtual memory: 4866 megabytes
+    Info: Processing ended: Tue Dec  2 02:13:30 2025
+    Info: Elapsed time: 00:00:12
+    Info: Total CPU time (on all processors): 00:00:21
+
+
