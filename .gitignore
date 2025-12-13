@@ -1,2 +1,11 @@
-# Ignore all VCD waveform dumps
+# Simulation outputs
 *.vcd
+*.wlf
+*.fst
+*.log
+
+# Tool junk
+vsim.wlf
+transcript
+work/
+.sim/
